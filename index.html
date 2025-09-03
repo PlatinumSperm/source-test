@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Giám Sát IoT</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hệ Thống Giám Sát Nhiệt Độ & Độ Ẩm</h1>
+        </header>
+
+        <section class="current-data">
+            <h2>Dữ liệu hiện tại</h2>
+            <div class="current-values">
+                <div class="value-card">
+                    <h3>Nhiệt độ</h3>
+                    <p id="current-temp">--</p>
+                    <span>°C</span>
+                </div>
+                <div class="value-card">
+                    <h3>Độ ẩm</h3>
+                    <p id="current-humid">--</p>
+                    <span>%</span>
+                </div>
+                <div class="value-card">
+                    <h3>Cập nhật lúc</h3>
+                    <p id="update-time">--</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <h2>Lọc dữ liệu theo thời gian</h2>
+            <div class="filter-controls">
+                <div class="input-group">
+                    <label for="start-date">Từ ngày:</label>
+                    <input type="date" id="start-date" value="2025-08-27">
+                </div>
+                <div class="input-group">
+                    <label for="end-date">Đến ngày:</label>
+                    <input type="date" id="end-date" value="2025-08-27">
+                </div>
+                <button id="filter-btn">Lọc dữ liệu</button>
+                
+                <!-- Thêm tooltip cho nút tự động cập nhật -->
+                <div class="tooltip-container">
+                    <button id="auto-update-toggle">Tự động cập nhật: BẬT</button>
+                    <span class="tooltip-text">Trang web sẽ tự động cập nhật dữ liệu sau mỗi 30 giây</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container cho biểu đồ và bảng nằm ngang -->
+        <div class="chart-and-table">
+            <section class="chart-section">
+                <h2>Biểu đồ dữ liệu</h2>
+                <div class="chart-container">
+                    <canvas id="data-chart"></canvas>
+                </div>
+            </section>
+
+            <section class="data-table-section">
+                <h2>Bảng dữ liệu</h2>
+                <div class="table-container">
+                    <table id="data-table">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Nhiệt độ (°C)</th>
+                                <th>Độ ẩm (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dữ liệu sẽ được thêm bằng JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
